@@ -60,7 +60,7 @@ def build_dataloader(
         test_dataset = NTDataset(tm_filepath, rm_filepath, test_size, train_size, link_known_rate,
                                  window, scale, random_seed)
     elif mode == 'TMC':
-        test_dataset = TMCDataset(tm_filepath, test_size, 0, flow_known_rate, window, scale, random_seed)
+        test_dataset = TMCDataset(tm_filepath, test_size, train_size, flow_known_rate, window, scale, random_seed)
     else:
         raise ValueError(f"Unknown mode: {mode}. Please choose 'NT' or 'TMC'.")
 
