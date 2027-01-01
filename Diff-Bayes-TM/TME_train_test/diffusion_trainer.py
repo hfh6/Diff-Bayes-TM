@@ -131,13 +131,22 @@ class DiffusionTrainer(object):
 
         print("Finish Pre-processing Network Training.")
 
+        restore_loader = DataLoader(
+            self.dataloader.dataset,
+            batch_size=self.dataloader.batch_size,
+            shuffle=False,
+            num_workers=0
+        )
+        
         restoration = np.empty([0, self.dataloader.dataset.window, self.dataloader.dataset.dim])
-        for idx, (x, m) in enumerate(self.dataloader):
+        
+        for idx, (x, m) in enumerate(restore_loader):
             x, m = x.to(self.device), m.to(self.device)
-
+        
             x_hat = self.tmc_model.preprocessing(x * m, x * m, m)
-
+        
             restoration = np.row_stack([restoration, x_hat.detach().cpu().numpy()])
+        
         restoration = torch.from_numpy(restoration).float()
 
         print("Now Start Diffusion Model Training.")
