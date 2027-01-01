@@ -25,9 +25,6 @@ def main(args):
     train_loader, test_loader, scale = build_dataloader(data_root=args.data_root, dataset_name=args.dataset, flow_known_rate=args.flow_known_rate, 
                                                         batch_size=args.batch_size, random_seed=args.seed, mode=args.mode, train_size=args.train_size, 
                                                         test_size=args.test_size, window=args.seq_length)
-    print("Data loaded successfully!")
-    print(f"Train samples: {len(train_loader.dataset)}")
-    print(f"Test samples: {len(test_loader.dataset)}")
 
     # if args.flow_known_rate < 0.1:
     #     dropout_ratio = 0.5
